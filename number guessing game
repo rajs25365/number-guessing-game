@@ -1,0 +1,51 @@
+[20/03/26, 8:13:43 PM] My Daughter: import random
+import time
+
+def guess_number(min_range, max_range):
+    print("Welcome to the Fun Number Guessing Game!")
+    print("I am the Amazing Number Guesser, and I'll read your mind!")
+
+    input("Press Enter when you're ready to start...")
+
+    low = min_range
+    high = max_range
+    attempts = 5
+
+    print("\nAlright, let's get started!")
+
+    while True:
+        computer_guess = random.randint(low, high)
+        print(f"\n🔮 I guess... {computer_guess}!")
+
+        time.sleep(1)  # Pause for suspense
+
+        attempts -= 1
+
+        user_response = input("Is this your number? (yes/no): ").strip().lower()
+
+        if user_response == "yes":
+            print(f"\n🎉 Hooray! I guessed your number {computer_guess} in {attempts} attempts!")
+            break
+[20/03/26, 8:14:33 PM] My Daughter: elif user_response == "no":
+            print("\n😔 Oops! I'll try again...")
+            time.sleep(1)  # Pause for dramatic effect
+
+            print("\nPlease provide a hint:")
+            hint = input("Is your number higher (H) or lower (L) than my guess? Or is it correct (C)?: ").strip().lower()
+
+            if hint == "h":
+                low = computer_guess + 1
+            elif hint == "l":
+                high = computer_guess - 1
+            elif hint == "c":
+                print(f"\n🥳 Woohoo! I finally got it right! Your number is {computer_guess}. It took me {attempts} attempts!")
+                break
+            else:
+                print("\n🤔 Hmm... I didn't quite get that. Please enter 'H', 'L', or 'C'.")
+        else:
+            print("\nI need a clear 'yes' or 'no', please!")
+
+if _name_ == "_main_":
+    min_range = -10000000000 # Set the minimum range
+    max_range =  10000000000  # Set the maximum range
+    guess_number(min_range, max_range)
